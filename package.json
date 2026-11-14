@@ -3,14 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "description": "Vercel serverless API for SnapYT YouTube metadata extraction",
-  "main": "index.js",
+  "main": "api/handler.js",
   "scripts": {
-    "start": "node index.js",
-    "dev": "node index.js",
-    "check": "node --check index.js && node --check api/index.js"
+    "dev": "vercel dev",
+    "check": "node --check api/index.js && node --check api/handler.js"
   },
   "dependencies": {
     "axios": "^1.7.7",
     "cheerio": "^1.1.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.1.1"
   }
 }

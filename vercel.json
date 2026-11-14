@@ -1,59 +1,8 @@
-# SnapYT API for Vercel
-
-This project exposes a serverless API that wraps the SnapYT YouTube scraper logic for metadata and downloadable format discovery.
-
-## Local run
-
-```bash
-npm install
-node index.js
-```
-
-## Deploy to Vercel
-
-1. Push this repository to GitHub.
-2. Import the repo in Vercel.
-3. No extra build config is needed for a Node serverless function.
-4. Your endpoint will be available at:
-
-```bash
-https://your-project.vercel.app/api
-```
-
-## Example requests
-
-### GET
-
-```bash
-curl "https://your-project.vercel.app/api?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-```
-
-### POST
-
-```bash
-curl -X POST "https://your-project.vercel.app/api" \
-  -H "Content-Type: application/json" \
-  -d '{"url":"https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'
-```
-
-## Response example
-
-```json
 {
-  "status": true,
-  "request": {
-    "input_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "normalized_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  },
-  "media": {
-    "id": "dQw4w9WgXcQ",
-    "title": "Rick Astley - Never Gonna Give You Up",
-    "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-  }
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": "/api/handler"
+    }
+  ]
 }
-```
-
-## Notes
-
-- This depends on the public SnapYT site and may be blocked or changed by the upstream provider.
-- If SnapYT updates their HTML or AJAX payloads, the scraper may need to be adjusted.
